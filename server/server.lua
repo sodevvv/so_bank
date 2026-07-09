@@ -59,12 +59,12 @@ end)
 
 RegisterServerEvent(GetCurrentResourceName() .. ':GetPlayerMoney')
 AddEventHandler(GetCurrentResourceName() .. ':GetPlayerMoney', function()
-    local src = source
-    local xPlayer = ESX.GetPlayerFromId(src)
+    local source = source
+    local xPlayer = ESX.GetPlayerFromId(source)
 
     if xPlayer then
         local bankMoney = xPlayer.getAccount('bank').money
-        TriggerClientEvent('esx:showNotification', src, 'Vous avez (~b~' .. bankMoney .. '~g~$~w~) en banque')
+        TriggerClientEvent('esx:showNotification', source, 'Vous avez (~b~' .. bankMoney .. '~g~$~w~) en banque')
     end
 end)
 
